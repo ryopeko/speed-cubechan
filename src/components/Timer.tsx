@@ -123,6 +123,13 @@ export default function Timer() {
     };
   }, [press, release, cancel, stop]);
 
+  // Lets the mascot walk while the timer runs (see globals.css).
+  useEffect(() => {
+    if (phase !== "running") return;
+    document.documentElement.setAttribute("data-timer-running", "");
+    return () => document.documentElement.removeAttribute("data-timer-running");
+  }, [phase]);
+
   // Count up on screen while running.
   useEffect(() => {
     if (phase !== "running") return;

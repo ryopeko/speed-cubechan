@@ -240,3 +240,26 @@ html[data-dopa] .tab[aria-selected="true"] {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * While the timer runs (<html data-timer-running>), the mascot walks in place
+ * above the full-screen time. Taps still pass through to stop the timer.
+ */
+@keyframes cubechan-walk {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  25% { transform: translateY(-10px) rotate(0); }
+  50% { transform: translateY(0) rotate(6deg); }
+  75% { transform: translateY(-10px) rotate(0); }
+}
+
+html[data-timer-running] [data-mascot] {
+  z-index: 70;
+  transform-origin: 50% 90%;
+  animation: cubechan-walk 0.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-timer-running] [data-mascot] {
+    animation: none;
+  }
+}
