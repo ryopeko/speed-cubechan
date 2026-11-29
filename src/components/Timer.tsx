@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import ScrambleNet from "./ScrambleNet";
 import { useT } from "@/i18n/useLang";
-import { newScramble } from "@/lib/scramble";
+import { newScramble, scrambledState } from "@/lib/scramble";
 import { averageOf, best, formatTime, useSolves } from "@/lib/solves";
 
 /**
@@ -30,6 +31,7 @@ export default function Timer() {
   const [shown, setShown] = useState(0);
   // Made in the browser only, so the static HTML does not fix one scramble for everyone.
   const [scramble, setScramble] = useState<string>();
+  const scrambled = useMemo(() => (scramble === undefined ? undefined : scrambledState(scramble)), [scramble]);
   // After a tap stops the timer, the overlay stays until that tap's click, so it lands nowhere else.
   const [overlayHeld, setOverlayHeld] = useState(false);
 
@@ -148,6 +150,10 @@ export default function Timer() {
           </button>
         </div>
         <p className="mt-2 min-h-[2lh] font-mono text-lg break-words sm:text-xl">{scramble}</p>
+        {/* Same shape before the scramble is made, so nothing below jumps. */}
+        <div className="mt-3 mx-auto aspect-[53/40] w-full max-w-sm">
+          {scrambled && <ScrambleNet state={scrambled} label={t("timer.scrambledNet")} />}
+        </div>
       </section>
 
       <div
