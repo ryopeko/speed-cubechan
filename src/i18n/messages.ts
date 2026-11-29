@@ -66,6 +66,9 @@ const en = {
   "me.count": "Solves",
   "me.lastSolve": "Last solve: {date}",
   "me.toTimer": "Go to the timer",
+  "me.shareTitle": "My status on Speed Cube-chan",
+  "me.shareLearned": "Learned: OLL {oll} · PLL {pll}",
+  "me.shareSep": " · ",
 
   "player.alg": "Algorithm",
   "player.setup": "Setup",
@@ -183,6 +186,9 @@ const ja: Record<MessageKey, string> = {
   "me.count": "回数",
   "me.lastSolve": "最後のソルブ: {date}",
   "me.toTimer": "タイマーへ",
+  "me.shareTitle": "スピードキュービちゃんのマイステータス",
+  "me.shareLearned": "覚えた: OLL {oll}・PLL {pll}",
+  "me.shareSep": "・",
 
   "player.alg": "アルゴリズム",
   "player.setup": "セットアップ",
