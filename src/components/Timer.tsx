@@ -1,10 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Cube from "./Cube";
-import { CUBE_BOX } from "./cubeBox";
+import ScrambleNet from "./ScrambleNet";
 import { useT } from "@/i18n/useLang";
-import type { Move } from "@/lib/cube";
 import { newScramble, scrambledState } from "@/lib/scramble";
 import { averageOf, best, formatTime, useSolves } from "@/lib/solves";
 
@@ -23,9 +21,6 @@ const PHASE_COLOR: Record<Phase, string> = {
   ready: "text-mark",
   running: "text-ink",
 };
-
-/** The 3D view shows a still state, so it gets no moves to play. */
-const NO_MOVES: readonly Move[] = [];
 
 const MODIFIER_KEYS = new Set(["Shift", "Control", "Alt", "Meta", "CapsLock", "Tab"]);
 
@@ -155,8 +150,9 @@ export default function Timer() {
           </button>
         </div>
         <p className="mt-2 min-h-[2lh] font-mono text-lg break-words sm:text-xl">{scramble}</p>
-        <div className="mt-3">
-          {scrambled ? <Cube start={scrambled} moves={NO_MOVES} position={0} /> : <div className={CUBE_BOX} />}
+        {/* Same shape before the scramble is made, so nothing below jumps. */}
+        <div className="mt-3 mx-auto aspect-[53/40] w-full max-w-sm">
+          {scrambled && <ScrambleNet state={scrambled} label={t("timer.scrambledNet")} />}
         </div>
       </section>
 
