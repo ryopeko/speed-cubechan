@@ -5,7 +5,9 @@ import { OLL_PATTERNS, PATTERNS, PLL_PATTERNS } from "@/data/patterns";
 import { useLang, useT } from "@/i18n/useLang";
 import { useMarks } from "@/lib/marks";
 import { formatTime, useSolves } from "@/lib/solves";
-import { progressOf, solveSummary, type Progress } from "@/lib/status";
+import { sharePath, siteUrl } from "@/lib/site";
+import { progressOf, shareText, solveSummary, type Progress } from "@/lib/status";
+import ShareButton from "./ShareButton";
 
 /** The learning progress and solve records, from this browser's storage. */
 export default function Status() {
@@ -14,9 +16,11 @@ export default function Status() {
   const { marks } = useMarks();
   const { solves } = useSolves();
 
+  const oll = progressOf(OLL_PATTERNS, marks);
+  const pll = progressOf(PLL_PATTERNS, marks);
   const rows: [string, Progress][] = [
-    ["OLL", progressOf(OLL_PATTERNS, marks)],
-    ["PLL", progressOf(PLL_PATTERNS, marks)],
+    ["OLL", oll],
+    ["PLL", pll],
     [t("me.allPatterns"), progressOf(PATTERNS, marks)],
   ];
   const summary = solveSummary(solves);
@@ -28,7 +32,11 @@ export default function Status() {
 
   return (
     <>
-      <p className="text-muted">{t("me.note")}</p>
+      {/* The records are only in this browser, so the post carries them and links to the top page. */}
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-muted">{t("me.note")}</p>
+        <ShareButton url={siteUrl(sharePath("/", lang))} title={shareText(lang, oll, pll, summary)} />
+      </div>
 
       <section className="mt-6">
         <div className="flex items-baseline justify-between gap-2">
