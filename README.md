@@ -16,6 +16,7 @@ npm run typecheck
 - `src/data/patterns.ts` — OLL 57・PLL 21 のアルゴリズム。
 - `src/lib/scramble.ts`・`src/lib/solves.ts`・`src/components/Timer.tsx` — ソルブタイマー(`/timer`)。20 手のランダムなスクランブルと、それを WCA の向き(上が白・前が緑)から回した状態の展開図、スペースキーかタッチの長押しで開始、記録(ベスト・ao5・ao12)は localStorage に保存。
 - `src/lib/status.ts`・`src/components/Status.tsx` — マイステータス(`/me`)。この端末に保存された習得状況(OLL・PLL・合計の覚えた/練習中の数)とソルブの記録(回数・ベスト・ao5・ao12・最後のソルブ)をまとめて表示する。共有メニューから、習得数とタイムを本文に入れて X でポストできる(リンクはサイトのトップ。記録はこの端末にしかないため)。
+- `src/lib/share.ts`・`src/components/ShareButton.tsx` — 共有メニュー(リンクのコピーと X でポスト)。X のポストには言語ごとのハッシュタグ(日本語は #スピードキューブ #キューブ #ルービックキューブ、英語は #speedcubing #cubing #rubikscube)を付ける。パターンページの本文には、そのパターンが練習中なら「練習中」、覚えたなら「覚えた！」を入れる。
 - `src/components/CubeView.tsx` — Three.js の描画(`Cube.tsx` から SSR なしで読み込む)。
 - `src/i18n/` — 英語・日本語の文言(`messages.ts`)と言語の切り替え。言語は `?lang=en|ja` → ヘッダーの EN / JA で選んだもの(localStorage)→ ブラウザの言語設定の順で決まり、どれもなければ英語。静的な HTML は英語で書き出し、`<head>` のインラインスクリプトが描画前に言語を決める。日本語で共有するとき(共有ボタン・QR コード)は `/ja/...` の URL を使う。`src/app/ja/` のページで、リンクのプレビューを日本語(タイトルと `og-image.ja.png`)で出し、開いた人は `?lang=ja` 付きの本来のページへ転送される。
 - `src/app/**/og-image.png/route.tsx` — og:image(サイト共通と、パターンごと)。ビルド時に PNG を書き出す。英語版(`og-image.png`)と日本語版(`og-image.ja.png`、`/ja/` の共有用ページが指す)がある。日本語は `src/assets/og/` の Noto Sans JP(SIL OFL 1.1、`OFL.txt`)のサブセットで描くので、日本語版の画像に新しい日本語の文字を足したら `scripts/fetch-og-font.sh` の文字列に加えて再実行する。
