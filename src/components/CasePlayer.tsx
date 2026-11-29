@@ -10,6 +10,8 @@ import type { MessageKey } from "@/i18n/messages";
 import { useLang, useT } from "@/i18n/useLang";
 import { sharePath, siteUrl } from "@/lib/site";
 import { emitDopa, onDopaChange, useDopa } from "@/lib/dopa";
+import { useMarks } from "@/lib/marks";
+import { patternShareText } from "@/lib/share";
 
 type Mode = "alg" | "setup";
 type Speed = "slow" | "normal" | "fast" | "dopa";
@@ -41,6 +43,7 @@ export default function CasePlayer({
 }) {
   const t = useT();
   const lang = useLang();
+  const { statusOf } = useMarks();
   const { algMoves, setupMoves, caseState } = useMemo(() => {
     const algMoves = parseAlg(pattern.alg);
     const setupMoves = invertMoves(algMoves);
@@ -152,7 +155,7 @@ export default function CasePlayer({
             {sharePagePath && (
               <ShareButton
                 url={siteUrl(sharePath(sharePagePath, lang))}
-                title={t("pattern.title", { name: pattern.name })}
+                title={patternShareText(lang, pattern.name, statusOf(pattern.id))}
               />
             )}
           </div>

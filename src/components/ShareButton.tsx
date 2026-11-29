@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useT } from "@/i18n/useLang";
+import { useLang, useT } from "@/i18n/useLang";
+import { xPostUrl } from "@/lib/share";
 
 /**
- * An icon button that opens a small menu: copy the link, or post it to X.
+ * An icon button that opens a small menu: copy the link, or post it to X
+ * (`title` and the hashtags of the language, then the link).
  * Copying shows a short notice at the bottom of the screen.
  */
 export default function ShareButton({ url, title }: { url: string; title: string }) {
@@ -12,6 +14,7 @@ export default function ShareButton({ url, title }: { url: string; title: string
   const [notice, setNotice] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const t = useT();
+  const lang = useLang();
 
   // Close on a click outside or Escape.
   useEffect(() => {
@@ -45,7 +48,7 @@ export default function ShareButton({ url, title }: { url: string; title: string
     }
   };
 
-  const xUrl = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+  const xUrl = xPostUrl(lang, title, url);
   const item =
     "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-ink no-underline hover:bg-bg";
 

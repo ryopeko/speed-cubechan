@@ -25,6 +25,8 @@ const en = {
   "status.practicingBadge": "↻",
 
   "pattern.title": "{name} | Speed Cube-chan",
+  "pattern.sharePracticing": "Practicing {name} | Speed Cube-chan",
+  "pattern.shareLearned": "Learned {name}! | Speed Cube-chan",
   "pattern.ogAlt": "The {name} case",
   "pattern.qrLabel": "QR code for the {name} page",
   "pattern.qrNote": "Scan it with your phone's camera to open this {name} page.",
@@ -145,6 +147,8 @@ const ja: Record<MessageKey, string> = {
   "status.practicingBadge": "練",
 
   "pattern.title": "{name} | スピードキュービちゃん",
+  "pattern.sharePracticing": "{name} 練習中 | スピードキュービちゃん",
+  "pattern.shareLearned": "{name} 覚えた！ | スピードキュービちゃん",
   "pattern.ogAlt": "{name} のケースの図",
   "pattern.qrLabel": "{name} のページの QR コード",
   "pattern.qrNote": "スマホのカメラで読み取ると、この {name} のページが開きます。",
