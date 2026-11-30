@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import cubechan from "@/assets/cubechan.png";
 import DopaEffects from "@/components/DopaEffects";
+import { PersonIcon, TimerIcon } from "@/components/HeaderIcons";
 import LangSwitch from "@/components/LangSwitch";
 import Mascot from "@/components/Mascot";
+import NavIcon from "@/components/NavIcon";
 import { LANG_INIT_SCRIPT } from "@/i18n/lang";
 import { translate } from "@/i18n/messages";
 import T from "@/i18n/T";
@@ -28,18 +30,21 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
       </head>
       <body className="min-h-dvh leading-relaxed">
-        <header className="flex items-center gap-3 border-b border-line bg-surface px-4 py-2">
+        <header className="flex items-center gap-1 border-b border-line bg-surface px-4 py-2">
           <Link href="/" className="flex items-center gap-2 font-bold text-ink no-underline">
             <Image src={cubechan} alt="" className="size-9" preload />
-            <T k="site.name" />
+            {/* Only the logo on narrow screens; the name stays for screen readers. */}
+            <span className="sr-only sm:not-sr-only">
+              <T k="site.name" />
+            </span>
           </Link>
-          <nav className="ml-auto flex gap-3 text-sm">
-            <Link href="/timer" className="font-semibold">
-              <T k="timer.title" />
-            </Link>
-            <Link href="/me" className="font-semibold">
-              <T k="me.title" />
-            </Link>
+          <nav className="ml-auto flex gap-1">
+            <NavIcon href="/timer" k="timer.title">
+              <TimerIcon />
+            </NavIcon>
+            <NavIcon href="/me" k="me.title">
+              <PersonIcon />
+            </NavIcon>
           </nav>
           <LangSwitch />
         </header>

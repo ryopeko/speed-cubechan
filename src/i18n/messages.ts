@@ -7,7 +7,8 @@ const en = {
   "site.name": "Speed Cube-chan",
   "site.description": "An OLL & PLL practice tool",
   "site.mascot": "Cube-chan",
-  "lang.label": "Language",
+  // In the language it switches to, so people who cannot read this one can find it.
+  "lang.switch": "日本語に切り替える",
 
   "list.title": "Patterns",
   "list.kind": "Kind",
@@ -130,7 +131,7 @@ const ja: Record<MessageKey, string> = {
   "site.name": "スピードキュービちゃん",
   "site.description": "OLL・PLL の練習ツール",
   "site.mascot": "キュービちゃん",
-  "lang.label": "言語",
+  "lang.switch": "Switch to English",
 
   "list.title": "パターン一覧",
   "list.kind": "種類",
