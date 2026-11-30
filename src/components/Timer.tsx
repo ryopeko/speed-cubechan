@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import ScrambleNet from "./ScrambleNet";
 import { useT } from "@/i18n/useLang";
 import { newScramble, scrambledState } from "@/lib/scramble";
@@ -34,6 +34,9 @@ export default function Timer() {
   const scrambled = useMemo(() => (scramble === undefined ? undefined : scrambledState(scramble)), [scramble]);
   // After a tap stops the timer, the overlay stays until that tap's click, so it lands nowhere else.
   const [overlayHeld, setOverlayHeld] = useState(false);
+  // Closed after each solve so the next scramble's net stays hidden until asked for.
+  const [netOpen, setNetOpen] = useState(true);
+  const netId = useId();
 
   // Event handlers read these, so they stay in sync without re-subscribing.
   const phaseRef = useRef<Phase>("idle");
@@ -88,6 +91,7 @@ export default function Timer() {
     setShown(ms);
     setPhase("idle");
     add(ms, scrambleRef.current ?? "");
+    setNetOpen(false);
     shuffle();
   }, [add, setPhase, shuffle]);
 
@@ -157,9 +161,17 @@ export default function Timer() {
           </button>
         </div>
         <p className="mt-2 min-h-[2lh] font-mono text-lg break-words sm:text-xl">{scramble}</p>
+        <button
+          className="mt-2 cursor-pointer text-sm text-muted hover:text-ink"
+          aria-expanded={netOpen}
+          aria-controls={netId}
+          onClick={() => setNetOpen((o) => !o)}
+        >
+          {netOpen ? "▾" : "▸"} {t(netOpen ? "timer.hideNet" : "timer.showNet")}
+        </button>
         {/* Same shape before the scramble is made, so nothing below jumps. */}
-        <div className="mt-3 mx-auto aspect-[53/40] w-full max-w-sm">
-          {scrambled && <ScrambleNet state={scrambled} label={t("timer.scrambledNet")} />}
+        <div id={netId} hidden={!netOpen} className="mt-2 mx-auto aspect-[53/40] w-full max-w-sm">
+          {netOpen && scrambled && <ScrambleNet state={scrambled} label={t("timer.scrambledNet")} />}
         </div>
       </section>
 
