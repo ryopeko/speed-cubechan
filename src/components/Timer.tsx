@@ -187,7 +187,11 @@ export default function Timer() {
         className="mt-3 flex h-52 cursor-pointer touch-none flex-col items-center justify-center rounded-xl border border-line bg-surface select-none [-webkit-tap-highlight-color:transparent] sm:h-60"
       >
         <div className="text-6xl font-bold sm:text-7xl">{time}</div>
-        <p className="mt-3 max-w-md px-4 text-center text-sm text-muted">{t("timer.hint")}</p>
+        {/* One short line per phase; fixed height so the time does not move. */}
+        <p aria-live="polite" className="mt-3 flex h-9 items-center px-4 text-center">
+          {phase === "idle" && <span className="text-sm text-muted">{t("timer.hint")}</span>}
+          {phase === "ready" && <span className="text-3xl font-bold text-mark">{t("timer.ready")}</span>}
+        </p>
       </div>
 
       {/* While running, the time fills the screen and any tap stops it. */}
