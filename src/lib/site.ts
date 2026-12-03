@@ -12,3 +12,9 @@ export const siteUrl = (path: string) => SITE_URL + path;
  * Japanese and which forwards to `path` shown in Japanese (src/app/ja/).
  */
 export const sharePath = (path: string, lang: "en" | "ja") => (lang === "ja" ? `/ja${path}` : path);
+
+/**
+ * Google Analytics 4 measurement ID (G-...). It is public: it ends up in the
+ * page's HTML anyway. Empty turns analytics off.
+ */
+export const GA_MEASUREMENT_ID = "G-9HPEBJCL8J";
