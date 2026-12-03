@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import cubechan from "@/assets/cubechan.png";
 import DopaEffects from "@/components/DopaEffects";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { PersonIcon, TimerIcon } from "@/components/HeaderIcons";
 import LangSwitch from "@/components/LangSwitch";
 import Mascot from "@/components/Mascot";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* The mascot stands in front of the page (and hides Dopa Mode's switch). */}
         <Mascot />
         <DopaEffects />
+        <GoogleAnalytics />
       </body>
     </html>
   );
