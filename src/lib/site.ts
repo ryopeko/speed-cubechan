@@ -17,4 +17,4 @@ export const sharePath = (path: string, lang: "en" | "ja") => (lang === "ja" ? `
  * Google Analytics 4 measurement ID (G-...). It is public: it ends up in the
  * page's HTML anyway. Empty turns analytics off.
  */
-export const GA_MEASUREMENT_ID = "";
+export const GA_MEASUREMENT_ID = "G-9HPEBJCL8J";
